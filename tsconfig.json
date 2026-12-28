@@ -10,7 +10,7 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
-  "include": ["packages/*/src", "packages/*/test", "eval"]
+  "include": ["packages/*/src", "packages/*/test", "eval", "apps/*/src", "apps/*/test"]
 }

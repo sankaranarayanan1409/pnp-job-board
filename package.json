@@ -12,7 +12,9 @@
     "test": "vitest run",
     "render": "node eval/render/index.ts",
     "pretest": "npm run render",
-    "eval": "npm run render && node eval/run.ts"
+    "eval": "npm run render && node eval/run.ts",
+    "dev": "npm run dev -w @pnp/web",
+    "build": "npm run build -w @pnp/web"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

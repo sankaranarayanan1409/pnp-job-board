@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0; }
+main { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+label { display: block; margin: 0.25rem 0; }
+input, textarea, button { font: inherit; }
+pre { overflow-x: auto; }
+.warning { background: #fff4ce; border-left: 4px solid #b7791f; color: #000; padding: 0.5rem 0.75rem; }
