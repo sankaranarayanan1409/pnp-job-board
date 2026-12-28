@@ -43,6 +43,12 @@ export function ReviewForm({ resume, weakFields, update }: Props) {
                   d.experience[i].roles.splice(j, 1);
                   if (!d.experience[i].roles.length) d.experience.splice(i, 1);
                 })}>Remove role</button>
+                <button type="button" onClick={() => update((d) => {
+                  // For a role filed under the wrong company: give it its own entry, then type the name.
+                  const [moved] = d.experience[i].roles.splice(j, 1);
+                  if (!d.experience[i].roles.length) d.experience.splice(i, 1);
+                  d.experience.push({ company: '', formerNames: [], roles: [moved] });
+                })}>Move to a different company</button>
               </fieldset>
             );
           })}
