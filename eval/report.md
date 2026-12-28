@@ -2,6 +2,10 @@
 
 Written by `npm run eval`. Do not edit by hand.
 
+## Tuning set
+
+Parser rules were changed to pass these, so read the numbers as optimistic.
+
 | Case | Role count exact | Role fields | Basics | Education | Projects | Skills | Fully right |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | All | 29/30 | 97.1% | 100.0% | 98.9% | 100.0% | 100.0% | 26/30 |
@@ -14,3 +18,7 @@ Written by `npm run eval`. Do not edit by hand.
 | docx | 9/9 | 99.0% | 100.0% | 100.0% | - | 100.0% | 8/9 |
 
 Resumes with a mistake: jake-10, jake-11, two-09, docx-08.
+
+## Held-out set
+
+Not measured yet: no files in `eval/holdout/`. See the README there.
