@@ -104,8 +104,10 @@ function readRoles(lines: Line[]): Draft[] {
 const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '') === b.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Puts roles under their company. Grouping only nests: every role stays a separate role. */
-function groupByCompany(drafts: Draft[]): Experience[] {
+function groupByCompany(drafts: Draft[]): { experience: Experience[]; carriedOver: Map<string, string[]> } {
   const experience: Experience[] = [];
+  // Company -> the roles filed under it without a company line of their own.
+  const carriedOver = new Map<string, string[]>();
   let previous: Header | undefined;
   for (const { header, range, highlights } of drafts) {
     // A role with no company of its own sits under the company header above it.
@@ -114,6 +116,10 @@ function groupByCompany(drafts: Draft[]): Experience[] {
     const formerNames = inherited ? previous!.formerNames : header.formerNames;
     const location = header.location || (inherited ? previous!.location : '');
     previous = { title: header.title, company, formerNames, location };
+    if (inherited && company) {
+      const dates = `${range.start} to ${range.end ?? 'now'}`;
+      carriedOver.set(company, [...(carriedOver.get(company) ?? []), `${header.title || 'a role'} (${dates})`]);
+    }
 
     const role: Role = { title: header.title, startDate: range.start, endDate: range.end, location, highlights };
     const names = [company, ...formerNames];
@@ -127,7 +133,21 @@ function groupByCompany(drafts: Draft[]): Experience[] {
       experience.push({ company, formerNames: [...formerNames], roles: [role] });
     }
   }
-  return experience;
+  return { experience, carriedOver };
+}
+
+/**
+ * Places where the parser guessed which company a role belongs to. A real grouped resume looks the
+ * same as a company line the parser failed to read, so every guess is shown to the candidate.
+ */
+function checkCompanies(experience: Experience[], carriedOver: Map<string, string[]>): string[] {
+  const warnings = [...carriedOver].map(
+    ([company, roles]) => `Check the company for ${roles.join(', ')}. No company line was read there, so it was filed under ${company}.`,
+  );
+  for (const { company } of experience) {
+    if (isTitle(company)) warnings.push(`"${company}" looks like a job title. Check that title and company are not swapped.`);
+  }
+  return warnings;
 }
 
 /** Problems a person should look at. Nothing here is fixed silently. */
@@ -153,7 +173,8 @@ export function checkExperience(experience: Experience[], datesFound: number): s
 }
 
 export function parseExperience(lines: Line[]): { experience: Experience[]; warnings: string[] } {
-  const experience = groupByCompany(readRoles(lines));
+  const { experience, carriedOver } = groupByCompany(readRoles(lines));
   const datesFound = lines.reduce((sum, l) => sum + findDateRanges(l.text).length, 0);
-  return { experience, warnings: checkExperience(experience, datesFound) };
+  const warnings = [...checkCompanies(experience, carriedOver), ...checkExperience(experience, datesFound)];
+  return { experience, warnings };
 }
