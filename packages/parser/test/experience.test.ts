@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from 'vitest';
-import { fixtures } from '../../../eval/fixtures/index.ts';
+import { testFixtures as fixtures } from '../../../eval/fixtures/index.ts';
 import { checkExperience, parseExperience } from '../src/experience.ts';
 import { extractDocx } from '../src/extract/docx.ts';
 import { extractPdf } from '../src/extract/pdf.ts';
