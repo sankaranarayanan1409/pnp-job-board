@@ -17,3 +17,10 @@ test('reports the name as the largest line', async () => {
   const largest = lines.reduce((a, b) => (b.size > a.size ? b : a));
   expect(largest.text).toBe('Asha Rao');
 });
+
+test('reads a sidebar fully before the main column', async () => {
+  const texts = (await load('two-03')).map((l) => l.text);
+  expect(texts).not.toContainEqual(expect.stringContaining('\t'));
+  expect(texts.indexOf('CGPA: 8.8/10')).toBeLessThan(texts.indexOf('EXPERIENCE'));
+  expect(texts.indexOf('EXPERIENCE')).toBeLessThan(texts.indexOf('Embedded Engineer'));
+});

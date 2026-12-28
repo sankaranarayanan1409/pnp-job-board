@@ -1,4 +1,5 @@
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { readingOrder } from './columns.ts';
 import type { Line } from './line.ts';
 
 /** A run of text as pdf.js reports it. y grows upwards from the bottom of the page. */
@@ -63,7 +64,7 @@ export async function extractPdf(data: Uint8Array): Promise<Line[]> {
         bold: /bold|black|heavy/i.test(font?.name ?? ''),
       });
     }
-    lines.push(...toLines(items, pageNumber));
+    for (const block of readingOrder(items)) lines.push(...toLines(block, pageNumber));
   }
   await task.destroy();
   if (!lines.length) throw new Error('No text found. Scanned or image-only PDFs are not supported.');
