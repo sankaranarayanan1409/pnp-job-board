@@ -10,6 +10,7 @@ resume into a portable candidate package. Resumes never leave the device.
 
 ```sh
 npm ci
+npx playwright install chromium   # once, to render the test resumes
 npm run typecheck
 npm test
 ```
