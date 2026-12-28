@@ -8,3 +8,7 @@ fieldset { border: 1px solid #ccc; margin: 0.75rem 0; }
 .field span { display: block; font-size: 0.85rem; text-transform: capitalize; }
 .field input, .field textarea { width: 100%; box-sizing: border-box; }
 .field.weak input, .field.weak textarea { border: 2px solid #b7791f; }
+.timeline { list-style: none; padding: 0; }
+.timeline span { font-size: 0.85rem; }
+.track { background: #eee; }
+.bar { background: #2b6cb0; height: 0.6rem; }
