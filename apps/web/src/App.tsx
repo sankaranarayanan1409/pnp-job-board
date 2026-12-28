@@ -1,23 +1,37 @@
-import { parseResume, type ParseResult } from '@pnp/parser';
+import { parseResume, type ParseResult, type Resume } from '@pnp/parser';
 import { useState } from 'react';
+import { ReviewForm } from './ReviewForm.tsx';
 
 export function App() {
   const [result, setResult] = useState<ParseResult | null>(null);
+  const [resume, setResume] = useState<Resume | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
   async function open(file: File) {
     setError('');
     setResult(null);
+    setResume(null);
     setBusy(true);
     try {
-      setResult(await parseResume(new Uint8Array(await file.arrayBuffer()), file.name));
+      const parsed = await parseResume(new Uint8Array(await file.arrayBuffer()), file.name);
+      setResult(parsed);
+      // `result` keeps what the parser said; `resume` is what the candidate edits.
+      setResume(structuredClone(parsed.resume));
     } catch (e) {
       console.error(e);
       setError(e instanceof Error ? e.message : 'Could not read this file.');
     } finally {
       setBusy(false);
     }
+  }
+
+  function update(change: (draft: Resume) => void) {
+    setResume((current) => {
+      const draft = structuredClone(current!);
+      change(draft);
+      return draft;
+    });
   }
 
   return (
@@ -30,10 +44,10 @@ export function App() {
       </label>
       {busy && <p>Reading…</p>}
       {error && <p className="warning" role="alert">{error}</p>}
-      {result && (
+      {result && resume && (
         <>
           {result.warnings.map((w) => <p className="warning" key={w}>{w}</p>)}
-          <pre>{JSON.stringify(result.resume, null, 2)}</pre>
+          <ReviewForm resume={resume} weakFields={result.weakFields} update={update} />
         </>
       )}
     </main>
