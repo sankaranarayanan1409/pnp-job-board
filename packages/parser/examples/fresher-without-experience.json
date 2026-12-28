@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1",
+  "basics": {
+    "name": "Ravi Kumar",
+    "email": "ravi.kumar@example.com",
+    "phone": "",
+    "location": "",
+    "links": []
+  },
+  "experience": [],
+  "education": [
+    {
+      "institution": "Example College of Engineering",
+      "degree": "B.E.",
+      "field": "Computer Science",
+      "startDate": null,
+      "endDate": "2026",
+      "score": ""
+    }
+  ],
+  "skills": [
+    "Python"
+  ],
+  "projects": [],
+  "answers": {
+    "workAuthorization": [],
+    "noticePeriodDays": null,
+    "preferredLocations": [],
+    "answeredAt": null
+  },
+  "provenance": {
+    "parser": "pnp-parser 0.1",
+    "editedByCandidate": []
+  },
+  "originalFile": {
+    "name": "resume.docx",
+    "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
