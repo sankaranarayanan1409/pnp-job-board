@@ -1,0 +1,6 @@
+node_modules/
+dist/
+eval/out/
+
+# Your own resume, for trying the parser by hand. Never commit real resumes.
+local-samples/
