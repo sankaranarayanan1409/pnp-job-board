@@ -29,7 +29,8 @@ function row(label: string, group: typeof results): string {
   const count = (pick: (s: Score) => boolean) => `${scores.filter(pick).length}/${scores.length}`;
   const skills = (100 * scores.reduce((sum, s) => sum + s.skills, 0)) / scores.length;
   return `| ${label} | ${count((s) => s.roleCountExact)} | ${percent(scores.map((s) => s.roleFields))} | ` +
-    `${percent(scores.map((s) => s.basics))} | ${percent(scores.map((s) => s.education))} | ${skills.toFixed(1)}% | ` +
+    `${percent(scores.map((s) => s.basics))} | ${percent(scores.map((s) => s.education))} | ` +
+    `${percent(scores.map((s) => s.projects))} | ${skills.toFixed(1)}% | ` +
     `${count((s) => s.fullyRight)} |`;
 }
 
@@ -45,8 +46,8 @@ const report = `# Eval report
 
 Written by \`npm run eval\`. Do not edit by hand.
 
-| Case | Role count exact | Role fields | Basics | Education | Skills | Fully right |
-| --- | --- | --- | --- | --- | --- | --- |
+| Case | Role count exact | Role fields | Basics | Education | Projects | Skills | Fully right |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 ${[...groups].map(([label, group]) => row(label, group)).join('\n')}
 
 Resumes with a mistake: ${failures.join(', ') || 'none'}.
