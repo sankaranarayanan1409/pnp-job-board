@@ -18,3 +18,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: npm test
+      - run: npm run eval
+      - run: cat eval/report.md >> "$GITHUB_STEP_SUMMARY"

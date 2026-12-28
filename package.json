@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "render": "node eval/render/index.ts",
-    "pretest": "npm run render"
+    "pretest": "npm run render",
+    "eval": "npm run render && node eval/run.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
