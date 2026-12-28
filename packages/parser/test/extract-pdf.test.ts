@@ -24,3 +24,8 @@ test('reads a sidebar fully before the main column', async () => {
   expect(texts.indexOf('CGPA: 8.8/10')).toBeLessThan(texts.indexOf('EXPERIENCE'));
   expect(texts.indexOf('EXPERIENCE')).toBeLessThan(texts.indexOf('Embedded Engineer'));
 });
+
+test('finds the columns when the main column is short', async () => {
+  const texts = (await load('two-06')).map((l) => l.text);
+  expect(texts).not.toContainEqual(expect.stringContaining('\t'));
+});
