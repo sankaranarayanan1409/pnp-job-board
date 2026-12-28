@@ -13,6 +13,8 @@ npm ci
 npx playwright install chromium   # once, to render the test resumes
 npm run typecheck
 npm test
+npm run eval     # scores the parser on 30 made-up resumes
+npm run dev      # the web app
 ```
 
 Only made-up resumes go in this repo. To try your own, put it in `local-samples/` (git-ignored).
