@@ -18,3 +18,8 @@ npm run dev      # the web app
 ```
 
 Only made-up resumes go in this repo. To try your own, put it in `local-samples/` (git-ignored).
+
+## Deploy
+
+The web app is a static site with no backend. `vercel.json` has the settings: import this repo in Vercel and
+it builds `apps/web`. Nothing needs to be configured, and there are no secrets.
