@@ -1,5 +1,7 @@
-import { parseResume, type ParseResult, type Resume } from '@pnp/parser';
+import { parseResume, type Answers, type ParseResult, type Resume } from '@pnp/parser';
 import { useState } from 'react';
+import { loadAnswers, saveAnswers, today } from './answers.ts';
+import { AnswersForm } from './AnswersForm.tsx';
 import { ReviewForm } from './ReviewForm.tsx';
 import { Timeline } from './Timeline.tsx';
 import { liveWarnings } from './timeline.ts';
@@ -7,6 +9,7 @@ import { liveWarnings } from './timeline.ts';
 export function App() {
   const [result, setResult] = useState<ParseResult | null>(null);
   const [resume, setResume] = useState<Resume | null>(null);
+  const [answers, setAnswers] = useState(loadAnswers);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -36,6 +39,12 @@ export function App() {
     });
   }
 
+  function updateAnswers(next: Answers) {
+    const dated = { ...next, answeredAt: today() };
+    setAnswers(dated);
+    saveAnswers(dated);
+  }
+
   // Warnings about the file itself stay. Role checks are re-run on the edited roles, so they clear once fixed.
   const fileWarnings = result?.warnings.filter((w) => !liveWarnings(result.resume.experience).includes(w)) ?? [];
 
@@ -56,6 +65,7 @@ export function App() {
           <p>Check there is one bar for each role you have held.</p>
           <Timeline experience={resume.experience} />
           <ReviewForm resume={resume} weakFields={result.weakFields} update={update} />
+          <AnswersForm answers={answers} onChange={updateAnswers} />
         </>
       )}
     </main>
