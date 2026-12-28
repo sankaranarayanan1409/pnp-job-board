@@ -1,0 +1,30 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from 'vitest';
+import { fixtures } from '../../../eval/fixtures/index.ts';
+import { checkExperience, parseExperience } from '../src/experience.ts';
+import { extractDocx } from '../src/extract/docx.ts';
+import { extractPdf } from '../src/extract/pdf.ts';
+import { splitSections } from '../src/sections.ts';
+
+async function parse(id: string, type: 'pdf' | 'docx') {
+  const data = await readFile(new URL(`../../../eval/out/${id}.${type}`, import.meta.url));
+  const lines = await (type === 'pdf' ? extractPdf(data) : extractDocx(data));
+  return parseExperience(splitSections(lines).experience);
+}
+
+test.each(fixtures)('$id: every role comes out separate, under the right company', async (fixture) => {
+  const { experience } = await parse(fixture.id, fixture.layout === 'docx' ? 'docx' : 'pdf');
+  const shape = (jobs: typeof experience) =>
+    jobs.map((j) => [j.company, j.roles.map((r) => [r.title, r.startDate, r.endDate])]);
+  expect(shape(experience)).toEqual(shape(fixture.resume.experience));
+});
+
+test('warns when a date range did not become a role', () => {
+  expect(checkExperience([], 1)).toEqual([expect.stringContaining('1 date ranges')]);
+});
+
+test('a promotion in the same month is not an overlap', () => {
+  const role = { title: 'Engineer', location: '', highlights: [] };
+  const roles = [{ ...role, startDate: '2022-01', endDate: '2023-04' }, { ...role, startDate: '2023-04', endDate: null }];
+  expect(checkExperience([{ company: 'Acme', formerNames: [], roles }], 2)).toEqual([]);
+});
