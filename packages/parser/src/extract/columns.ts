@@ -1,7 +1,7 @@
 import type { Item } from './pdf.ts';
 
 /** A sidebar layout puts at least this many runs of text at the same left edge in the right column. */
-const MIN_ALIGNED_ITEMS = 8;
+const MIN_ALIGNED_ITEMS = 5;
 
 /**
  * Finds where the right column of a two-column page starts, or null for a one-column page.
