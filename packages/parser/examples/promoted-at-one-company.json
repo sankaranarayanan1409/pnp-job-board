@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "0.1",
+  "basics": {
+    "name": "Asha Rao",
+    "email": "asha.rao@example.com",
+    "phone": "+91 90000 00000",
+    "location": "Chennai, IN",
+    "links": [
+      "https://github.com/example"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Northwind Freight",
+      "formerNames": [
+        "Contoso Logistics"
+      ],
+      "roles": [
+        {
+          "title": "Software Engineer II",
+          "startDate": "2024-04",
+          "endDate": null,
+          "location": "Chennai",
+          "highlights": [
+            "Moved order sync to Kafka"
+          ]
+        },
+        {
+          "title": "Software Engineer",
+          "startDate": "2022-07",
+          "endDate": "2024-03",
+          "location": "Chennai",
+          "highlights": [
+            "Built carrier rate API"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example Institute of Technology",
+      "degree": "B.Tech",
+      "field": "Mechanical Engineering",
+      "startDate": "2018",
+      "endDate": "2022",
+      "score": "8.1/10"
+    }
+  ],
+  "skills": [
+    "Java",
+    "Spring Boot",
+    "Kafka"
+  ],
+  "projects": [
+    {
+      "name": "Rate checker",
+      "url": null,
+      "highlights": []
+    }
+  ],
+  "answers": {
+    "workAuthorization": [
+      {
+        "country": "IN",
+        "authorized": true,
+        "needsSponsorship": false
+      }
+    ],
+    "noticePeriodDays": 30,
+    "preferredLocations": [
+      "Chennai",
+      "Remote"
+    ],
+    "answeredAt": "2027-02-07"
+  },
+  "provenance": {
+    "parser": "pnp-parser 0.1",
+    "editedByCandidate": [
+      "experience[0].roles[1].startDate"
+    ]
+  },
+  "originalFile": {
+    "name": "resume.pdf",
+    "mediaType": "application/pdf",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
