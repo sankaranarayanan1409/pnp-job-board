@@ -9,10 +9,13 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "render": "node eval/render/index.ts",
+    "pretest": "npm run render"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "playwright": "^1.63.0",
     "typescript": "~5.9",
     "vitest": "^5.1.2"
   }
