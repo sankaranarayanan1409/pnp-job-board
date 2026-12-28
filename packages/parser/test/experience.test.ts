@@ -28,3 +28,20 @@ test('a promotion in the same month is not an overlap', () => {
   const roles = [{ ...role, startDate: '2022-01', endDate: '2023-04' }, { ...role, startDate: '2023-04', endDate: null }];
   expect(checkExperience([{ company: 'Acme', formerNames: [], roles }], 2)).toEqual([]);
 });
+
+const line = (text: string) => ({ text, page: 1, x: 0, size: 10, bold: false, bullet: false });
+const firstRole = ['Software Engineer\tJan 2022 – Present', 'Northwind Freight\tPune', '• Built things.'];
+
+test.each([
+  ['a company that reads as a location', ['Developer\t2019 – 2021', 'Acme, IN']],
+  ['a company line that reads as a bullet', ['Developer\t2019 – 2021', '- Contoso Labs']],
+  ['a role grouped under the company above', ['Developer\t2019 – 2021']],
+])('says so when it carries a company over: %s', (_, rest) => {
+  const { warnings } = parseExperience([...firstRole, ...rest].map(line));
+  expect(warnings).toEqual([expect.stringContaining('Developer (2019 to 2021)')]);
+});
+
+test('warns when title and company look swapped', () => {
+  const { warnings } = parseExperience(['Architect Design Studio', 'Software Engineer\t2019 – 2021'].map(line));
+  expect(warnings).toEqual([expect.stringContaining('looks like a job title')]);
+});
